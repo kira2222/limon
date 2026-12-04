@@ -138,7 +138,7 @@ const CONFIG = {
      Si tienes el enlace exacto (Spotify o YouTube), ponlo en url. Déjalo vacío para no mostrar nada. */
   songs: [
     { title: "Into It", artist: "Chase Atlantic", url: "" },
-    { title: "Cinnamon Girl", artist: "Lana Del Rey", url: "" },
+    { title: "Cinnamon Girl", artist: "Lana Del Rey", url: "", file: "../cinnamon-girl.mp3" },
     { title: "Bye Bye", artist: "Vilma Palma e Vampiros", url: "" },
     { title: "Sombra Perdida", artist: "Binomio de Oro", url: "" },
     { title: "Si No Te Quisiera", artist: "Juan Magán feat. Belinda", url: "" }
@@ -242,8 +242,10 @@ function tone(f,t,d,type,v){try{if(!audio||!soundOn)return;const o=audio.createO
 function beep(f,d,type,v){if(audio)tone(f,audio.currentTime,d,type||'square',v||.04)}
 const mtof=n=>440*Math.pow(2,(n-69)/12);
 const mus={lvl:0,step:0,next:0,timer:null};
-function startMusic(l){stopMusic();if(!audio)return;mus.lvl=l;mus.step=0;mus.next=audio.currentTime+.15;mus.timer=setInterval(sched,40)}
-function stopMusic(){if(mus.timer){clearInterval(mus.timer);mus.timer=null}}
+var songEl=null,songOk=false;
+function startSong(f){try{if(!songEl){songEl=new Audio();songEl.loop=true;songEl.volume=.55}songOk=false;songEl.onerror=function(){songOk=false;if(state==='play'&&!mus.timer&&audio){mus.timer=setInterval(sched,40)}};songEl.src=f;var p=songEl.play();if(p&&p.then)p.then(function(){songOk=true}).catch(function(){songOk=false})}catch(e){}}
+function startMusic(l){stopMusic();var sg=(CONFIG.songs||[])[li];if(sg&&sg.file){mus.lvl=l;mus.step=0;mus.next=audio?audio.currentTime+.15:0;startSong(sg.file);if(!soundOn&&songEl)songEl.pause();return}if(!audio)return;mus.lvl=l;mus.step=0;mus.next=audio.currentTime+.15;mus.timer=setInterval(sched,40)}
+function stopMusic(){if(songEl){songEl.pause()}if(mus.timer){clearInterval(mus.timer);mus.timer=null}}
 function sched(){
   if(!audio)return;const m=MUS[mus.lvl],dur=60/m.bpm/2;
   while(mus.next<audio.currentTime+.25){
@@ -253,7 +255,7 @@ function sched(){
     mus.next+=dur;mus.step++;
   }
 }
-$('mute').onclick=()=>{soundOn=!soundOn;$('mute').textContent=soundOn?'♪':'×'};
+$('mute').onclick=()=>{soundOn=!soundOn;$('mute').textContent=soundOn?'♪':'×';if(songEl&&songEl.src&&songOk){soundOn?songEl.play():songEl.pause()}};
 
 /* ============================================================
    CARGA DE NIVEL
