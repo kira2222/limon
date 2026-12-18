@@ -65,7 +65,7 @@ canvas{width:100%;height:auto;display:block;border:1.5px solid var(--ink);border
 .chest svg{width:80px;height:64px}
 .chest[disabled]{opacity:.4;cursor:default}
 .gift{margin:12px 0;padding:16px;border:2px dashed var(--sun);border-radius:14px;background:var(--paper2);animation:pop .5s ease}
-.gift h2{color:var(--sun)}.song{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:2px dashed var(--sun);border-radius:12px;background:var(--paper2)}.songtxt{display:flex;flex-direction:column;line-height:1.25;text-align:left}.songtxt small{color:var(--mute);font-size:12px}.songtxt span{color:var(--mute)}.song a.btn{text-decoration:none;white-space:nowrap;padding:8px 12px}.coupon{margin:18px auto 6px;max-width:340px;padding:18px 16px;text-align:center;border:3px dashed var(--sun);border-radius:14px;background:var(--paper2);transform:rotate(-1.5deg);animation:pop .6s ease}.coupon h2{color:var(--sun);margin:4px 0}.coupon small{color:var(--mute)}.where{font-weight:bold;margin:10px 0}.gift a.btn{display:inline-block;text-decoration:none}
+.gift h2{color:var(--sun)}.song{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px 12px;border:2px dashed var(--sun);border-radius:12px;background:var(--paper2)}.songtxt{display:flex;flex-direction:column;line-height:1.25;text-align:left}.songtxt small{color:var(--mute);font-size:12px}.songtxt span{color:var(--mute)}.song a.btn{text-decoration:none;white-space:nowrap;padding:8px 12px}.coupon{margin:18px auto 6px;max-width:340px;padding:18px 16px;text-align:center;border:3px dashed var(--sun);border-radius:14px;background:var(--paper2);transform:rotate(-1.5deg);animation:pop .6s ease}.coupon h2{color:var(--sun);margin:4px 0}.coupon small{color:var(--mute)}
 .stars{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 .stars i{position:absolute;top:-20px;font-style:normal;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
@@ -106,8 +106,7 @@ canvas{width:100%;height:auto;display:block;border:1.5px solid var(--ink);border
     <h1 id="endTitle"></h1>
     <p id="endIntro"></p>
     <div class="chests">
-      <button class="chest" id="c1"><svg viewBox="0 0 80 64"><rect x="8" y="26" width="64" height="30" rx="4" fill="#efe8d8" stroke="#1d1a16" stroke-width="3"/><path d="M8 26q0-18 32-18t32 18z" fill="#e9b44c" stroke="#1d1a16" stroke-width="3"/><rect x="34" y="30" width="12" height="14" rx="2" fill="#d9622b" stroke="#1d1a16" stroke-width="2.5"/></svg><div>Primer cofre</div></button>
-      <button class="chest" id="c2" disabled><svg viewBox="0 0 80 64"><rect x="8" y="26" width="64" height="30" rx="4" fill="#efe8d8" stroke="#1d1a16" stroke-width="3"/><path d="M8 26q0-18 32-18t32 18z" fill="#e9b44c" stroke="#1d1a16" stroke-width="3"/><rect x="34" y="30" width="12" height="14" rx="2" fill="#d9622b" stroke="#1d1a16" stroke-width="2.5"/></svg><div>Segundo cofre</div></button>
+      <button class="chest" id="c1"><svg viewBox="0 0 80 64"><rect x="8" y="26" width="64" height="30" rx="4" fill="#efe8d8" stroke="#1d1a16" stroke-width="3"/><path d="M8 26q0-18 32-18t32 18z" fill="#e9b44c" stroke="#1d1a16" stroke-width="3"/><rect x="34" y="30" width="12" height="14" rx="2" fill="#d9622b" stroke="#1d1a16" stroke-width="2.5"/></svg><div>Abrir el cofre</div></button>
     </div>
     <div id="gifts"></div>
     <div id="finalMsg"></div>
@@ -147,8 +146,8 @@ const CONFIG = {
     "Justo estás aquí.\nLlegaste tú, con tus maneras de apreciar\nhasta la sombra que me precede.\nAunque hemos estado tan lejos,\nhoy me gusta sentirte tan cerca.\nQué bonito coincidir contigo\nen este pedacito de existencia."
   ],
   endTitle: "¡Lo lograste",
-  endIntro: "Al otro lado de la puerta te esperaban dos cofres.",
-  gifts: JSON.parse(decodeURIComponent(escape(atob("W3sidGl0bGUiOiJQcmltZXJhIHBhcmFkYSIsInRleHQiOiJUdSBwZWxvLCBjb21vIGNvbXBvc2ljacOzbiBkZSB1bmEgZmlsYXJtw7NuaWNhLCBxdcOpIHNpbnRvbsOtYSBoYXLDoSwgaGVybW9zYS4gUXVlIG51bmNhIHBpZXJkYSBzdSBtZWxvZMOtYSwgbmkgdMO6IGVzYXMgZ2FuYXMgZGUgYmFpbGFyIGFsIHJpdG1vIGRlIGxhIHZpZGEuIiwid2hlcmUiOiJDYWxsZSAxMCAjNy01LCBiYXJyaW8gTGEgQ3J1eiwgTW9ycm9hLCBTdWNyZS4gRnJlbnRlIGFsIGNvbGlzZW8uIiwibWFwcyI6Imh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vbWFwcy9zZWFyY2gvP2FwaT0xJnF1ZXJ5PUNhbGxlKzEwKyUyMzctNStiYXJyaW8rTGErQ3J1eitNb3Jyb2ErU3VjcmUrQ29sb21iaWEifSx7InRpdGxlIjoiWSBwb3Igw7psdGltb+KApiIsInRleHQiOiJTw6kgcXVlIHRpZW5lcyBtw6FzIGRlIG1pbCBmb3RvZ3JhZsOtYXMgcGVuZGllbnRlcywgZGUgbHVnYXJlcyBxdWUgaGFuIGNyZWFkbyB0YW50YSBwYXogZW4gdGksIHF1ZSBoYWNlbiBkZSBjaWVsbyBlbiB0dXMgbm9jaGVzIG9zY3VyYXMuPGJyPjxicj5Fc3Blcm8gcXVlIHNpZ2FzIGNvbGVjY2lvbmFuZG8gcGVkYWNpdG9zIGRlbCBtdW5kbywgTGltw7NuLjxicj48YnI+WSBzw6kgcXVlIHRlIHN1ZW5hIGxvY28gcXVlIHRlIGxvIHJlZ2FsZSwgcGVybyBudW5jYSBoZSBlc3RhZG8gY3VlcmRvLCDCv3JlY3VlcmRhcz8iLCJ3aGVyZSI6IkF2ZW5pZGEgQ2FsbGUgNyAjNi0yNCwgQ2hhbWJhY8O6LCBNb3Jyb2EsIFN1Y3JlLiBQcmVndW50YSBwb3IgRGFuaWVsLiIsIm1hcHMiOiJodHRwczovL3d3dy5nb29nbGUuY29tL21hcHMvc2VhcmNoLz9hcGk9MSZxdWVyeT1BdmVuaWRhK0NhbGxlKzcrJTIzNi0yNCtDaGFtYmFjdStNb3Jyb2ErU3VjcmUrQ29sb21iaWEifV0=")))),
+  endIntro: "Al otro lado de la puerta te esperaba un último cofre.",
+  gifts: JSON.parse(decodeURIComponent(escape(atob("W3sidGl0bGUiOiJMYSDDumx0aW1hIHNvcnByZXNhIiwidGV4dCI6IkRlc3B1w6lzIGRlIHRhbnRvIGJ1c2NhciBlbCBTb2wsIHJlc3VsdGEgcXVlIGxhIMO6bHRpbWEgc29ycHJlc2EgZXN0YWJhIGVuIGNhc2EuPGJyPjxicj5UdSBwZWxvLCBjb21vIGNvbXBvc2ljacOzbiBkZSB1bmEgZmlsYXJtw7NuaWNhLCBxdcOpIHNpbnRvbsOtYSBoYXLDoSwgaGVybW9zYS4gUXVlIG51bmNhIHBpZXJkYSBzdSBtZWxvZMOtYSwgbmkgdMO6IGVzYXMgZ2FuYXMgZGUgYmFpbGFyIGFsIHJpdG1vIGRlIGxhIHZpZGEuPGJyPjxicj5Tw6kgcXVlIHRpZW5lcyBtw6FzIGRlIG1pbCBmb3RvZ3JhZsOtYXMgcGVuZGllbnRlcywgZGUgbHVnYXJlcyBxdWUgaGFuIGNyZWFkbyB0YW50YSBwYXogZW4gdGksIHF1ZSBoYWNlbiBkZSBjaWVsbyBlbiB0dXMgbm9jaGVzIG9zY3VyYXMuPGJyPjxicj5Fc3Blcm8gcXVlIHNpZ2FzIGNvbGVjY2lvbmFuZG8gcGVkYWNpdG9zIGRlbCBtdW5kbywgTGltw7NuLjxicj48YnI+WSBzw6kgcXVlIHRlIHN1ZW5hIGxvY28gcXVlIHRlIGxvIHJlZ2FsZSwgcGVybyBudW5jYSBoZSBlc3RhZG8gY3VlcmRvLCDCv3JlY3VlcmRhcz8ifV0=")))),
   finalMessage: [
     "¿Qué te cuento? ¿Cómo te lo explico? Regálame un momento.",
     "Bailemos al ritmo de la vida, soñemos despiertos, construyamos imperios, derroquemos dictaduras."
@@ -663,11 +662,10 @@ function win(restored=false){
 function openChest(i,restored=false){
   if(i!==openedChests||i<0||i>=CONFIG.gifts.length)return;
   const g=CONFIG.gifts[i];$('c'+(i+1)).disabled=true;
-  $('gifts').insertAdjacentHTML('beforeend','<div class="gift"><h2>'+g.title+'</h2><p>'+g.text+'</p><p class="where">📍 '+g.where+'</p>'+(g.maps?'<a class="btn sun" target="_blank" rel="noopener" href="'+g.maps+'">Cómo llegar</a>':'')+'</div>');openedChests=i+1;if(!restored){saveProgress('end');confetti();beep(784,.3,'sine',.06)}
-  if(i===0)$('c2').disabled=false;
-  else $('finalMsg').innerHTML=CONFIG.finalMessage.map(t=>'<p style="font-size:18px">'+t+'</p>').join('')+'<p class="mute">Con cariño, '+CONFIG.from+'</p><div class="coupon"><div style="font-size:34px">🍋</div><h2>'+CONFIG.coupon.title+'</h2><p>'+CONFIG.coupon.text+'</p><small>Limones que recogiste: '+coinCount+'</small></div>';
+  $('gifts').insertAdjacentHTML('beforeend','<div class="gift"><h2>'+g.title+'</h2><p>'+g.text+'</p></div>');openedChests=i+1;if(!restored){saveProgress('end');confetti();beep(784,.3,'sine',.06)}
+  $('finalMsg').innerHTML=CONFIG.finalMessage.map(t=>'<p style="font-size:18px">'+t+'</p>').join('')+'<p class="mute">Con cariño, '+CONFIG.from+'</p><div class="coupon"><div style="font-size:34px">🍋</div><h2>'+CONFIG.coupon.title+'</h2><p>'+CONFIG.coupon.text+'</p><small>Limones que recogiste: '+coinCount+'</small></div>';
 }
-$('c1').onclick=()=>openChest(0);$('c2').onclick=()=>openChest(1);
+$('c1').onclick=()=>openChest(0);
 
 /* ============================================================
    INICIO
@@ -675,7 +673,7 @@ $('c1').onclick=()=>openChest(0);$('c2').onclick=()=>openChest(1);
 $('introSun').innerHTML=sunSVG();
 $('introFor').textContent='limón con ron';$('introText').textContent=CONFIG.introText;
 const savedAtStart=readProgress();
-if(savedAtStart)$('startBtn').textContent=savedAtStart.stage==='end'?'Ver tus regalos':'Continuar';
+if(savedAtStart)$('startBtn').textContent=savedAtStart.stage==='end'?'Ver tu sorpresa':'Continuar';
 $('startBtn').onclick=()=>{
   ensureAudio();$('intro').classList.add('hidden');
   const saved=readProgress();
@@ -683,7 +681,7 @@ $('startBtn').onclick=()=>{
     letters=saved.letters.slice();coinCount=saved.coinCount;
     if(saved.stage==='end'){
       li=saved.li;L=LEVELS[li];win(true);
-      for(let i=0;i<saved.opened;i++)openChest(i,true);
+      if(saved.opened>0)openChest(0,true);
       return;
     }
     $('play').classList.remove('hidden');loadLevel(saved.li,saved);
